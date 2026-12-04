@@ -296,6 +296,15 @@ function vkCall(method, params) {
 }
 
 async function initVkBridge() {
+  const sp = new URLSearchParams(window.location.search);
+  const urlUserId = sp.get("vk_user_id");
+  if (urlUserId) {
+    vkUserAuto = "https://vk.com" + urlUserId;
+    vkIn.textContent = vkUserAuto;
+    vkIn.contentEditable = "false";
+    vkIn.style.opacity = "0.85";
+    vkIn.style.borderColor = "#ffd166";
+  }
   try {
     await vkCall("VKWebAppInit", {});
     const user = await vkCall("VKWebAppGetUserInfo", {});
@@ -310,6 +319,11 @@ async function initVkBridge() {
 }
 
 async function checkSubscription(userId) {
+  const sp = new URLSearchParams(window.location.search);
+  const viewerStatus = sp.get("vk_viewer_group_role");
+  if (viewerStatus) {
+    return viewerStatus !== "none";
+  }
   if (!userId) return true;
   try {
     const tokenRes = await vkCall("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
@@ -320,6 +334,7 @@ async function checkSubscription(userId) {
     return memberRes.response === 1;
   } catch (e) { return true; }
 }
+
 
 function drawTree(list) {
   host.innerHTML = "";
