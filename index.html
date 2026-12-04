@@ -72,6 +72,7 @@
       .top { flex-direction: column; text-align: center; gap: 10px; }
       .viewport { height: 460px; padding: 14px 4px 28px; }
       .designs { grid-template-columns: repeat(2, 1fr); }
+      h1 { font-size: 1.45rem !important; }
     }
 
     .card {
@@ -241,7 +242,7 @@
     </div>
   </div>
 <script>
-      const API = "https://functions.yandexcloud.net/d4el30ipivmkcr35sjnj";
+    const API = "https://functions.yandexcloud.net/d4el30ipivmkcr35sjnj";
     const DES = {
       neko: { n: "◒ Неко", i: "◒", bg: "radial-gradient(circle at 30% 30%, #ffdfee, #e85d99 65%, #9e2458)", sh: "rgba(232,93,153,0.6)" },
       star: { n: "★ Звезда", i: "★", bg: "radial-gradient(circle at 30% 30%, #fff6c2, #f59e0b 65%, #b45309)", sh: "rgba(245,158,11,0.6)" },
@@ -260,14 +261,24 @@
     const msg = document.getElementById("msg");
     const addBtn = document.getElementById("addBtn");
 
-    function vkCall(method, params) {
+    function callApi(params) {
       return new Promise((resolve, reject) => {
-        const reqId = "vk_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-        const payload = Object.assign({ request_id: reqId }, params || {});
-        const timer = setTimeout(() => {
-          window.removeEventListener("message", onMsg);
-          reject("timeout");
-        }, 6000);
+        const q = new URLSearchParams(params);
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", API + "?" + q.toString(), true);
+        xhr.timeout = 10000;
+        xhr.onload = () => {
+          try {
+            resolve(JSON.parse(xhr.responseText));
+          } catch (e) {
+            reject(e);
+          }
+        };
+        xhr.onerror = () => reject(new Error("net_err"));
+        xhr.ontimeout = () => reject(new Error("timeout"));
+        xhr.send();
+      });
+    }
 
         function onMsg(e) {
           const d = e.data;
@@ -355,7 +366,7 @@ const maxSpan = isMob ? Math.max(180, window.innerWidth - 105) : 370;
 const minW = Math.round(74 + prog * maxSpan);
 
         const row = document.createElement("div");
-        row.style.cssText = "position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;min-width:" + minW + "px;max-width:97%;padding:11px 20px 13px;margin-top:" + (r === 1 ? "0" : "-4px") + ";border-radius:28px 28px 44px 44px;background:linear-gradient(180deg,#1d7559 0%,#114d3b 62%,#093125 100%);border-top:2px solid rgba(166,234,209,0.5);border-bottom:3px solid #051e16;box-shadow:0 10px 18px rgba(0,0,0,0.45),inset 0 4px 10px rgba(255,255,255,0.12);z-index:" + (200 - r) + ";";
+                row.style.cssText = "position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;width:" + minW + "px;max-width:96%;padding:10px 14px;margin-top:" + (r === 1 ? "0" : "-3px") + ";border-radius:24px;background:#135440;border-top:2px solid #2b8a6b;border-bottom:3px solid #08291f;box-shadow:0 6px 14px rgba(0,0,0,0.4);";
 
         const gar = document.createElement("div");
         gar.style.cssText = "position:absolute;top:4px;left:16px;right:16px;height:4px;background-image:radial-gradient(circle,#ffd166 2px,transparent 2.5px),radial-gradient(circle,#f5a9ca 2px,transparent 2.5px);background-size:24px 4px;background-position:0 0,12px 0;opacity:0.8;pointer-events:none;";
