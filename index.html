@@ -253,10 +253,10 @@
     const msg = document.getElementById("msg");
     const addBtn = document.getElementById("addBtn");
 
-    function vkCall(method, params) {
+        function vkCall(method, params) {
       return new Promise((resolve, reject) => {
-        if (window.parent === window) return reject("not_in_vk");
         const reqId = "vk_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const payload = Object.assign({ request_id: reqId }, params || {});
         const timer = setTimeout(() => {
           window.removeEventListener("message", onMsg);
           reject("timeout");
@@ -274,13 +274,21 @@
         }
 
         window.addEventListener("message", onMsg);
-        window.parent.postMessage({
-          handler: method,
-          params: Object.assign({ request_id: reqId }, params || {}),
-          type: "vk-connect"
-        }, "*");
+
+        if (window.AndroidBridge && typeof window.AndroidBridge[method] === "function") {
+          window.AndroidBridge[method](JSON.stringify(payload));
+        } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[method]) {
+          window.webkit.messageHandlers[method].postMessage(payload);
+        } else if (window.parent !== window) {
+          window.parent.postMessage({ handler: method, params: payload, type: "vk-connect" }, "*");
+        } else {
+          clearTimeout(timer);
+          window.removeEventListener("message", onMsg);
+          reject("not_in_vk");
+        }
       });
     }
+
 
         async function initVkBridge() {
       if (typeof vkBridge === "undefined") return;
