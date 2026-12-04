@@ -232,8 +232,7 @@
     </div>
   </div>
 
-  <script>
-    const API = "https://functions.yandexcloud.net/d4el30ipivmkcr35sjnj";
+      const API = "https://yandexcloud.net";
     const DES = {
       neko: { n: "◒ Неко", i: "◒", bg: "radial-gradient(circle at 30% 30%, #ffdfee, #e85d99 65%, #9e2458)", sh: "rgba(232,93,153,0.6)" },
       star: { n: "★ Звезда", i: "★", bg: "radial-gradient(circle at 30% 30%, #fff6c2, #f59e0b 65%, #b45309)", sh: "rgba(245,158,11,0.6)" },
@@ -252,14 +251,14 @@
     const msg = document.getElementById("msg");
     const addBtn = document.getElementById("addBtn");
 
-        function vkCall(method, params) {
+    function vkCall(method, params) {
       return new Promise((resolve, reject) => {
         const reqId = "vk_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
         const payload = Object.assign({ request_id: reqId }, params || {});
         const timer = setTimeout(() => {
           window.removeEventListener("message", onMsg);
           reject("timeout");
-        }, 8000);
+        }, 6000);
 
         function onMsg(e) {
           const d = e.data;
@@ -288,12 +287,10 @@
       });
     }
 
-
-        async function initVkBridge() {
-      if (typeof vkBridge === "undefined") return;
+    async function initVkBridge() {
       try {
-        await vkBridge.send("VKWebAppInit");
-        const user = await vkBridge.send("VKWebAppGetUserInfo");
+        await vkCall("VKWebAppInit", {});
+        const user = await vkCall("VKWebAppGetUserInfo", {});
         if (user && user.id) {
           vkUserAuto = "https://vk.com" + user.id;
           vkIn.textContent = vkUserAuto + " (" + user.first_name + " " + user.last_name + ")";
@@ -305,10 +302,10 @@
     }
 
     async function checkSubscription(userId) {
-      if (typeof vkBridge === "undefined" || !userId) return true;
+      if (!userId) return true;
       try {
-        const tokenRes = await vkBridge.send("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
-        const memberRes = await vkBridge.send("VKWebAppCallAPIMethod", {
+        const tokenRes = await vkCall("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
+        const memberRes = await vkCall("VKWebAppCallAPIMethod", {
           method: "groups.isMember",
           params: {
             group_id: "tanabata_figure",
@@ -322,7 +319,6 @@
         return true;
       }
     }
-
 
     document.querySelectorAll(".opt").forEach(b => {
       b.onclick = () => {
@@ -440,54 +436,50 @@
 
     addBtn.onclick = async () => {
       const vk = vkUserAuto || vkIn.textContent.trim();
-      if (!vk.toLowerCase().includes("://vk.com") && !vk.toLowerCase().includes("vk.ru/")) {
+      if (!vk.toLowerCase().includes("https://vk.com") && !vk.toLowerCase().includes("vk.ru/")) {
         msg.className = "msg err";
-        msg.textContent = "Укажите ссылку вида vk.ru/ваш_ник или ://vk.comваш_ник";
+        msg.textContent = "Укажите ссылку вида vk.ru/ваш_ник или https://vk.com";
         return;
       }
+addBtn.disabled = true;
+addBtn.textContent = "Проверяем подписку...";
+const numId = vkUserAuto ? Number(vkUserAuto.replace(/\D/g, "")) : 0;
+if (numId) {
+const isMember = await checkSubscription(numId);
+if (!isMember) {
+window.open("vk.ru", "_blank");
+msg.className = "msg err";
+msg.textContent = "Подпишитесь на сообщество Tanabata и нажмите кнопку ещё раз!";
+addBtn.disabled = false;
+addBtn.textContent = "Добавить фигурку на витрину";
+return;
+}
+}
+addBtn.textContent = "Вешаем шарик...";
+try {
+const data = await callApi({ action: "add", vk: vk, design: curDes });
+if (data.status === "ok" || data.status === "duplicate") {
+mine = { ticket: data.ticket, vk: data.vk, design: data.design };
+localStorage.setItem("tanabata_ticket", JSON.stringify(mine));
+msg.className = data.status === "ok" ? "msg ok" : "msg err";
+msg.textContent = data.status === "ok" ? "Готово! Ваш билет: " + data.ticket : "Вы уже участвуете! Билет: " + data.ticket;
+await load();
+} else {
+msg.className = "msg err";
+msg.textContent = data.message || "Ошибка";
+}
+} catch (e) {
+msg.className = "msg err";
+msg.textContent = "Ошибка соединения с таблицей";
+} finally {
+addBtn.disabled = false;
+addBtn.textContent = "Добавить фигурку на витрину";
+}
+};
+initVkBridge();
+drawTree([]);
+load();
 
-      addBtn.disabled = true;
-      addBtn.textContent = "Проверяем подписку...";
-
-      const numId = vkUserAuto ? Number(vkUserAuto.replace(/\D/g, "")) : 0;
-      if (numId) {
-        const isMember = await checkSubscription(numId);
-        if (!isMember) {
-          window.open("https://vk.ru", "_blank");
-          msg.className = "msg err";
-          msg.textContent = "Подпишитесь на сообщество Tanabata и нажмите кнопку ещё раз!";
-          addBtn.disabled = false;
-          addBtn.textContent = "Добавить фигурку на витрину";
-          return;
-        }
-      }
-
-      addBtn.textContent = "Вешаем шарик...";
-      try {
-        const data = await callApi({ action: "add", vk: vk, design: curDes });
-        if (data.status === "ok" || data.status === "duplicate") {
-          mine = { ticket: data.ticket, vk: data.vk, design: data.design };
-          localStorage.setItem("tanabata_ticket", JSON.stringify(mine));
-          msg.className = data.status === "ok" ? "msg ok" : "msg err";
-          msg.textContent = data.status === "ok" ? "Готово! Ваш билет: " + data.ticket : "Вы уже участвуете! Билет: " + data.ticket;
-          await load();
-        } else {
-          msg.className = "msg err";
-          msg.textContent = data.message || "Ошибка";
-        }
-      } catch (e) {
-        msg.className = "msg err";
-        msg.textContent = "Ошибка соединения с таблицей";
-      } finally {
-        addBtn.disabled = false;
-        addBtn.textContent = "Добавить фигурку на витрину";
-      }
-    };
-
-
-    initVkBridge();
-    drawTree([]);
-    load();
   </script>
 </body>
 </html>
