@@ -175,12 +175,12 @@ const topBar = el("div", "top");
 const brand = el("div", "brand", "✦ Tanabata ");
 brand.appendChild(el("span", "", "— оригинальные аниме-фигурки"));
 const vkLink = el("a", "vk-btn", "Сообщество ВК");
-vkLink.href = "https://vk.ru";
+vkLink.href = "https://vk.ru/tanabata_figure";
 vkLink.target = "_blank";
 topBar.append(brand, vkLink);
 
 const hero = el("div", "hero");
-hero.appendChild(el("h1", "", "Оригинальные аниме-фигурки для коллекции"));
+hero.appendChild(el("h1", "", "Новогодний розыгрыш от Tanabata"));
 hero.appendChild(el("p", "", "Выбирай дизайн, вешай фигурку на зимнюю ёлку и участвуй в розыгрыше призов 31 декабря."));
 const badge = el("div", "badge");
 const s1 = el("span");
@@ -207,15 +207,15 @@ treeCard.append(tHead, vp);
 
 const stack = el("div", "stack");
 const formCard = el("div", "card");
-formCard.appendChild(el("h2", "", "Добавь свою фигурку"));
-formCard.appendChild(el("p", "sub", "Оставь ссылку на страницу ВК и выбери оформление."));
+formCard.appendChild(el("h2", "", "Повесь шарик"));
+formCard.appendChild(el("p", "sub", "Оставь ссылку на страницу ВК и выбери шар."));
 formCard.appendChild(el("span", "lbl", "Страница ВКонтакте"));
 const vkIn = el("div", "vk-in");
 vkIn.contentEditable = "true";
 vkIn.setAttribute("data-ph", "https://vk.ru");
 formCard.appendChild(vkIn);
 
-formCard.appendChild(el("span", "lbl", "Дизайн фигурки"));
+formCard.appendChild(el("span", "lbl", "Дизайн шарика"));
 const desBox = el("div", "designs");
 Object.keys(DES).forEach((k, idx) => {
   const b = el("button", "opt" + (idx === 0 ? " act" : ""), DES[k].n);
@@ -229,13 +229,13 @@ Object.keys(DES).forEach((k, idx) => {
 });
 formCard.appendChild(desBox);
 
-const addBtn = el("button", "btn-main", "Добавить фигурку на витрину");
+const addBtn = el("button", "btn-main", "Повесить шарик");
 addBtn.type = "button";
 const msg = el("div", "msg");
 const rules = el("ul", "rules");
 const r1 = el("li", "", "Только для подписчиков ");
 const r1a = el("a", "", "сообщества Tanabata");
-r1a.href = "https://vk.ru";
+r1a.href = "https://vk.ru/tanabata_figure";
 r1a.target = "_blank";
 r1a.style.color = "#ffd166";
 r1.append(r1a, ".");
@@ -258,9 +258,9 @@ grid.append(treeCard, stack);
 
 const prizes = el("div", "prizes");
 [
-  ["01 · Главный приз", "Лимитированная фигурка", "Оригинальная аниме-фигурка из лимитированной серии."],
-  ["02 · Второй приз", "Коллекционная фигурка", "Коллекционная фигурка для домашней витрины."],
-  ["03 · Третий приз", "Набор аксессуаров", "Набор тематических аксессуаров для коллекционеров."]
+  ["01 · Главный приз", "Сборная модель", "rosado Project RS-03 Starflower Lily MK3"],
+  ["02 · Второй приз", "Призовая фигурка", "Можно выбрать любую в наличии до 2500р."],
+  ["03 · Третий приз", "Набор коллекционера", "Брелки/значки/карточки"]
 ].forEach(p => {
   const c = el("div", "card");
   c.append(el("div", "p-tag", p[0]), el("h3", "", p[1]), el("p", "muted", p[2]));
@@ -454,7 +454,7 @@ addBtn.onclick = async () => {
       msg.className = "msg err";
       msg.textContent = "Подпишитесь на сообщество Tanabata и нажмите кнопку ещё раз!";
       addBtn.disabled = false;
-      addBtn.textContent = "Добавить фигурку на витрину";
+      addBtn.textContent = "Добавить шарик на ёлку";
       return;
     }
   }
@@ -476,7 +476,7 @@ addBtn.onclick = async () => {
     msg.textContent = "Ошибка соединения с таблицей";
   } finally {
     addBtn.disabled = false;
-    addBtn.textContent = "Добавить фигурку на витрину";
+    addBtn.textContent = "Добавить шарик на ёлку";
   }
 };
 
