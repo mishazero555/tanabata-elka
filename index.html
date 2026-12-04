@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+  <script src="./vk-bridge.js"></script>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -281,10 +282,11 @@
       });
     }
 
-    async function initVkBridge() {
+        async function initVkBridge() {
+      if (typeof vkBridge === "undefined") return;
       try {
-        await vkCall("VKWebAppInit", {});
-        const user = await vkCall("VKWebAppGetUserInfo", {});
+        await vkBridge.send("VKWebAppInit");
+        const user = await vkBridge.send("VKWebAppGetUserInfo");
         if (user && user.id) {
           vkUserAuto = "https://vk.com" + user.id;
           vkIn.textContent = vkUserAuto + " (" + user.first_name + " " + user.last_name + ")";
@@ -296,10 +298,10 @@
     }
 
     async function checkSubscription(userId) {
-      if (window.parent === window || !userId) return true;
+      if (typeof vkBridge === "undefined" || !userId) return true;
       try {
-        const tokenRes = await vkCall("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
-        const memberRes = await vkCall("VKWebAppCallAPIMethod", {
+        const tokenRes = await vkBridge.send("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
+        const memberRes = await vkBridge.send("VKWebAppCallAPIMethod", {
           method: "groups.isMember",
           params: {
             group_id: "tanabata_figure",
@@ -313,6 +315,7 @@
         return true;
       }
     }
+
 
     document.querySelectorAll(".opt").forEach(b => {
       b.onclick = () => {
