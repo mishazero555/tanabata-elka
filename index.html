@@ -299,7 +299,7 @@ async function initVkBridge() {
   const sp = new URLSearchParams(window.location.search);
   const urlUserId = sp.get("vk_user_id");
   if (urlUserId) {
-    vkUserAuto = "https://vk.com" + urlUserId;
+    vkUserAuto = "https://vk.com/id" + urlUserId;
     vkIn.textContent = vkUserAuto;
     vkIn.contentEditable = "false";
     vkIn.style.opacity = "0.85";
@@ -309,7 +309,7 @@ async function initVkBridge() {
     await vkCall("VKWebAppInit", {});
     const user = await vkCall("VKWebAppGetUserInfo", {});
     if (user && user.id) {
-      vkUserAuto = "https://vk.com" + user.id;
+      vkUserAuto = "https://vk.com/id" + user.id;
       vkIn.textContent = vkUserAuto + " (" + user.first_name + " " + user.last_name + ")";
       vkIn.contentEditable = "false";
       vkIn.style.opacity = "0.85";
