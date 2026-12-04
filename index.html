@@ -148,24 +148,6 @@
 </head>
 <body style="margin:0;background:#080c1c;">
 <script>
-const L = '<', R = '>';
-const bodyMarkup = [
-  L+'div class="snow"'+R+L+'/div'+R,
-  L+'div class="tip" id="tip"'+R+L+'/div'+R,
-  L+'div class="wrap"'+R,
-  L+'div class="top"'+R+L+'div class="brand"'+R+'✦ Tanabata '+L+'span'+R+'— оригинальные аниме-фигурки'+L+'/span'+R+L+'/div'+R+L+'a class="vk-btn" href="https://vk.ru" target="_blank" rel="noopener"'+R+'Сообщество ВК'+L+'/a'+R+L+'/div'+R,
-  L+'div class="hero"'+R+L+'h1'+R+'Оригинальные аниме-фигурки для коллекции'+L+'/h1'+R+L+'p'+R+'Выбирай дизайн, вешай фигурку на зимнюю ёлку и участвуй в розыгрыше призов 31 декабря.'+L+'/p'+R+L+'div class="badge"'+R+L+'span'+R+L+'strong id="cnt"'+R+'0'+L+'/strong'+R+' из '+L+'strong'+R+'1000'+L+'/strong'+R+' на ёлке'+L+'/span'+R+L+'span'+R+'•'+L+'/span'+R+L+'span'+R+'Итоги 31 декабря'+L+'/span'+R+L+'/div'+R+L+'/div'+R,
-  L+'div class="grid"'+R,
-  L+'div class="card"'+R+L+'div class="tree-head"'+R+L+'h2'+R+'Зимняя ёлка участников'+L+'/h2'+R+L+'div'+R+L+'button type="button" class="mini" id="findBtn" style="display:none"'+R+'Мой шарик'+L+'/button'+R+' '+L+'button type="button" class="mini" id="downBtn"'+R+'Вниз ↓'+L+'/button'+R+L+'/div'+R+L+'/div'+R+L+'div class="viewport" id="vp"'+R+L+'div class="tree-wrap" id="treeHost"'+R+L+'/div'+R+L+'/div'+R+L+'/div'+R,
-  L+'div class="stack"'+R,
-  L+'div class="card"'+R+L+'h2'+R+'Добавь свою фигурку'+L+'/h2'+R+L+'p class="sub"'+R+'Оставь ссылку на страницу ВК и выбери оформление.'+L+'/p'+R+L+'span class="lbl"'+R+'Страница ВКонтакте'+L+'/span'+R+L+'div class="vk-in" id="vkIn" contenteditable="true" data-ph="https://vk.ru"'+R+L+'/div'+R+L+'span class="lbl"'+R+'Дизайн фигурки'+L+'/span'+R+L+'div class="designs" id="desBox"'+R+L+'button type="button" class="opt act" data-d="neko"'+R+'◒ Неко'+L+'/button'+R+L+'button type="button" class="opt" data-d="star"'+R+'★ Звезда'+L+'/button'+R+L+'button type="button" class="opt" data-d="crystal"'+R+'◆ Кристалл'+L+'/button'+R+L+'button type="button" class="opt" data-d="bow"'+R+'✦ Бантик'+L+'/button'+R+L+'button type="button" class="opt" data-d="pattern"'+R+'❄ Узор'+L+'/button'+R+L+'/div'+R+L+'button type="button" class="btn-main" id="addBtn"'+R+'Добавить фигурку на витрину'+L+'/button'+R+L+'div class="msg" id="msg"'+R+L+'/div'+R+L+'ul class="rules"'+R+L+'li'+R+'Только для подписчиков '+L+'a href="https://vk.ru" target="_blank" style="color:#ffd166"'+R+'сообщества Tanabata'+L+'/a'+R+'.'+L+'/li'+R+L+'li'+R+'Одна страница — один шарик (до 1000 мест).'+L+'/li'+R+L+'li'+R+'Случайный выбор победителей 31 декабря.'+L+'/li'+R+L+'/ul'+R+L+'/div'+R,
-  L+'div class="card ticket-box"'+R+L+'h2'+R+'Твой билет участника'+L+'/h2'+R+L+'div class="t-num" id="tNum"'+R+'—'+L+'/div'+R+L+'div class="t-meta"'+R+'Страница ВК: '+L+'span id="tVk"'+R+'не указана'+L+'/span'+R+L+'br'+R+'Дизайн: '+L+'span id="tDes"'+R+'не выбран'+L+'/span'+R+L+'/div'+R+L+'button type="button" class="copy-btn" id="copyBtn" disabled'+R+'Скопировать номер билета'+L+'/button'+R+L+'/div'+R,
-  L+'/div'+R+L+'/div'+R,
-  L+'div class="prizes"'+R+L+'div class="card"'+R+L+'div class="p-tag"'+R+'01 · Главный приз'+L+'/div'+R+L+'h3'+R+'Лимитированная фигурка'+L+'/h3'+R+L+'p class="muted"'+R+'Оригинальная аниме-фигурка из лимитированной серии.'+L+'/p'+R+L+'/div'+R+L+'div class="card"'+R+L+'div class="p-tag"'+R+'02 · Второй приз'+L+'/div'+R+L+'h3'+R+'Коллекционная фигурка'+L+'/h3'+R+L+'p class="muted"'+R+'Коллекционная фигурка для домашней витрины.'+L+'/p'+R+L+'/div'+R+L+'div class="card"'+R+L+'div class="p-tag"'+R+'03 · Третий приз'+L+'/div'+R+L+'h3'+R+'Набор аксессуаров'+L+'/h3'+R+L+'p class="muted"'+R+'Набор тематических аксессуаров для коллекционеров.'+L+'/p'+R+L+'/div'+R+L+'/div'+R,
-  L+'/div'+R
-].join('');
-document.body.insertAdjacentHTML('afterbegin', bodyMarkup);
-
 const API = "https://functions.yandexcloud.net/d4el30ipivmkcr35sjnj";
 const DES = {
   neko: { n: "◒ Неко", i: "◒", bg: "radial-gradient(circle at 30% 30%, #ffdfee, #e85d99 65%, #9e2458)" },
@@ -178,13 +160,115 @@ let curDes = "neko";
 let mine = JSON.parse(localStorage.getItem("tanabata_ticket") || "null");
 let vkUserAuto = "";
 
-const host = document.getElementById("treeHost");
-const vp = document.getElementById("vp");
-const tip = document.getElementById("tip");
-const vkIn = document.getElementById("vkIn");
-const msg = document.getElementById("msg");
-const addBtn = document.getElementById("addBtn");
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
 
+const snow = el("div", "snow");
+const tip = el("div", "tip");
+const wrap = el("div", "wrap");
+
+const topBar = el("div", "top");
+const brand = el("div", "brand", "✦ Tanabata ");
+brand.appendChild(el("span", "", "— оригинальные аниме-фигурки"));
+const vkLink = el("a", "vk-btn", "Сообщество ВК");
+vkLink.href = "https://vk.ru";
+vkLink.target = "_blank";
+topBar.append(brand, vkLink);
+
+const hero = el("div", "hero");
+hero.appendChild(el("h1", "", "Оригинальные аниме-фигурки для коллекции"));
+hero.appendChild(el("p", "", "Выбирай дизайн, вешай фигурку на зимнюю ёлку и участвуй в розыгрыше призов 31 декабря."));
+const badge = el("div", "badge");
+const s1 = el("span");
+const cntEl = el("strong", "", "0");
+const maxEl = el("strong", "", "1000");
+s1.append(cntEl, " из ", maxEl, " на ёлке");
+badge.append(s1, el("span", "", "•"), el("span", "", "Итоги 31 декабря"));
+hero.appendChild(badge);
+const grid = el("div", "grid");
+const treeCard = el("div", "card");
+const tHead = el("div", "tree-head");
+tHead.appendChild(el("h2", "", "Зимняя ёлка участников"));
+const tBtns = el("div");
+const findBtn = el("button", "mini", "Мой шарик");
+findBtn.style.display = "none";
+const downBtn = el("button", "mini", "Вниз ↓");
+tBtns.append(findBtn, " ", downBtn);
+tHead.appendChild(tBtns);
+
+const vp = el("div", "viewport");
+const host = el("div", "tree-wrap");
+vp.appendChild(host);
+treeCard.append(tHead, vp);
+
+const stack = el("div", "stack");
+const formCard = el("div", "card");
+formCard.appendChild(el("h2", "", "Добавь свою фигурку"));
+formCard.appendChild(el("p", "sub", "Оставь ссылку на страницу ВК и выбери оформление."));
+formCard.appendChild(el("span", "lbl", "Страница ВКонтакте"));
+const vkIn = el("div", "vk-in");
+vkIn.contentEditable = "true";
+vkIn.setAttribute("data-ph", "https://vk.ru");
+formCard.appendChild(vkIn);
+
+formCard.appendChild(el("span", "lbl", "Дизайн фигурки"));
+const desBox = el("div", "designs");
+Object.keys(DES).forEach((k, idx) => {
+  const b = el("button", "opt" + (idx === 0 ? " act" : ""), DES[k].n);
+  b.type = "button";
+  b.onclick = () => {
+    desBox.querySelectorAll(".opt").forEach(x => x.classList.remove("act"));
+    b.classList.add("act");
+    curDes = k;
+  };
+  desBox.appendChild(b);
+});
+formCard.appendChild(desBox);
+
+const addBtn = el("button", "btn-main", "Добавить фигурку на витрину");
+addBtn.type = "button";
+const msg = el("div", "msg");
+const rules = el("ul", "rules");
+const r1 = el("li", "", "Только для подписчиков ");
+const r1a = el("a", "", "сообщества Tanabata");
+r1a.href = "https://vk.ru";
+r1a.target = "_blank";
+r1a.style.color = "#ffd166";
+r1.append(r1a, ".");
+rules.append(r1, el("li", "", "Одна страница — один шарик (до 1000 мест)."), el("li", "", "Случайный выбор победителей 31 декабря."));
+formCard.append(addBtn, msg, rules);
+
+const tickCard = el("div", "card ticket-box");
+tickCard.appendChild(el("h2", "", "Твой билет участника"));
+const tNum = el("div", "t-num", "—");
+const tMeta = el("div", "t-meta");
+const tVk = el("span", "", "не указана");
+const tDes = el("span", "", "не выбран");
+tMeta.append("Страница ВК: ", tVk, document.createElement("br"), "Дизайн: ", tDes);
+const copyBtn = el("button", "copy-btn", "Скопировать номер билета");
+copyBtn.disabled = true;
+tickCard.append(tNum, tMeta, copyBtn);
+
+stack.append(formCard, tickCard);
+grid.append(treeCard, stack);
+
+const prizes = el("div", "prizes");
+[
+  ["01 · Главный приз", "Лимитированная фигурка", "Оригинальная аниме-фигурка из лимитированной серии."],
+  ["02 · Второй приз", "Коллекционная фигурка", "Коллекционная фигурка для домашней витрины."],
+  ["03 · Третий приз", "Набор аксессуаров", "Набор тематических аксессуаров для коллекционеров."]
+].forEach(p => {
+  const c = el("div", "card");
+  c.append(el("div", "p-tag", p[0]), el("h3", "", p[1]), el("p", "muted", p[2]));
+  prizes.appendChild(c);
+});
+
+wrap.append(topBar, hero, grid, prizes);
+document.body.append(snow, tip, wrap);
 function vkCall(method, params) {
   return new Promise((resolve, reject) => {
     const reqId = "vk_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
@@ -237,20 +321,11 @@ async function checkSubscription(userId) {
   } catch (e) { return true; }
 }
 
-document.querySelectorAll(".opt").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll(".opt").forEach(x => x.classList.remove("act"));
-    b.classList.add("act");
-    curDes = b.dataset.d;
-  };
-});
-
 function drawTree(list) {
   host.innerHTML = "";
-  document.getElementById("cnt").textContent = list.length;
+  cntEl.textContent = list.length;
 
-  const star = document.createElement("div");
-  star.textContent = "★";
+  const star = el("div", "", "★");
   star.style.cssText = "font-size:40px;line-height:1;color:#ffe07d;text-shadow:0 0 14px #ffd166;margin-bottom:-4px;user-select:none;";
   host.appendChild(star);
 
@@ -262,7 +337,7 @@ function drawTree(list) {
     const maxW = isMob ? Math.min(310, window.innerWidth - 70) : 440;
     const minW = Math.round(70 + prog * (maxW - 70));
 
-    const row = document.createElement("div");
+    const row = el("div");
     row.style.cssText = "display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;width:" + minW + "px;max-width:96%;padding:9px 12px;margin-top:" + (r === 1 ? "0" : "-3px") + ";border-radius:22px;background:#135440;border-top:2px solid #2b8a6b;border-bottom:3px solid #08291f;box-shadow:0 5px 12px rgba(0,0,0,0.4);";
 
     let hasItems = false;
@@ -273,8 +348,7 @@ function drawTree(list) {
         const d = DES[p.design] || DES.neko;
         const isM = mine && mine.ticket === p.ticket;
 
-        const orb = document.createElement("div");
-        orb.textContent = d.i;
+        const orb = el("div", "", d.i);
         orb.style.cssText = "width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#141829;cursor:pointer;border:1.5px solid rgba(255,255,255,0.85);background:" + d.bg + ";user-select:none;";
         if (isM) {
           orb.id = "myOrb";
@@ -290,8 +364,7 @@ function drawTree(list) {
         row.appendChild(orb);
       } else if (list.length === 0 && r <= 8) {
         hasItems = true;
-        const dot = document.createElement("div");
-        dot.className = "garland-dot";
+        const dot = el("div", "garland-dot");
         dot.style.cssText = "width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px #ffd166;animation-delay:" + ((r + s) * 0.2) + "s;";
         row.appendChild(dot);
       }
@@ -300,92 +373,101 @@ function drawTree(list) {
     if (++r > 150) break;
   }
 
-  const trunk = document.createElement("div");
-trunk.style.cssText = "width:48px;height:34px;background:#4a2c20;border-radius:0 0 8px 8px;margin-top:-2px;";
-host.appendChild(trunk);
-const snow = document.createElement("div");
-snow.style.cssText = "width:160px;max-width:80%;height:18px;margin-top:-6px;border-radius:50%;background:#e6f0fa;box-shadow:0 0 16px rgba(255,255,255,0.3);";
-host.appendChild(snow);
-if (mine) {
-document.getElementById("tNum").textContent = mine.ticket;
-document.getElementById("tVk").textContent = mine.vk;
-document.getElementById("tDes").textContent = (DES[mine.design] || DES.neko).n;
-document.getElementById("copyBtn").disabled = false;
-document.getElementById("findBtn").style.display = "inline-block";
+  const trunk = el("div");
+  trunk.style.cssText = "width:48px;height:34px;background:#4a2c20;border-radius:0 0 8px 8px;margin-top:-2px;";
+  host.appendChild(trunk);
+
+  const snow = el("div");
+  snow.style.cssText = "width:160px;max-width:80%;height:18px;margin-top:-6px;border-radius:50%;background:#e6f0fa;box-shadow:0 0 16px rgba(255,255,255,0.3);";
+  host.appendChild(snow);
+
+  if (mine) {
+    tNum.textContent = mine.ticket;
+    tVk.textContent = mine.vk;
+    tDes.textContent = (DES[mine.design] || DES.neko).n;
+    copyBtn.disabled = false;
+    findBtn.style.display = "inline-block";
+  }
 }
-}
-document.getElementById("downBtn").onclick = () => { vp.scrollTop = vp.scrollHeight; };
-document.getElementById("findBtn").onclick = () => {
-const el = document.getElementById("myOrb");
-if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+
+downBtn.onclick = () => { vp.scrollTop = vp.scrollHeight; };
+findBtn.onclick = () => {
+  const targetOrb = document.getElementById("myOrb");
+  if (targetOrb) targetOrb.scrollIntoView({ behavior: "smooth", block: "center" });
 };
-document.getElementById("copyBtn").onclick = () => {
-if (!mine) return;
-navigator.clipboard.writeText(mine.ticket);
-const b = document.getElementById("copyBtn");
-b.textContent = "Скопировано!";
-setTimeout(() => { b.textContent = "Скопировать номер билета"; }, 2000);
+copyBtn.onclick = () => {
+  if (!mine) return;
+  navigator.clipboard.writeText(mine.ticket);
+  copyBtn.textContent = "Скопировано!";
+  setTimeout(() => { copyBtn.textContent = "Скопировать номер билета"; }, 2000);
 };
+
 function callApi(params) {
-return new Promise((resolve, reject) => {
-const q = new URLSearchParams(params);
-const xhr = new XMLHttpRequest();
-xhr.open("GET", API + "?" + q.toString(), true);
-xhr.timeout = 10000;
-xhr.onload = () => { try { resolve(JSON.parse(xhr.responseText)); } catch (e) { reject(e); } };
-xhr.onerror = () => reject(new Error("net"));
-xhr.ontimeout = () => reject(new Error("time"));
-xhr.send();
-});
+  return new Promise((resolve, reject) => {
+    const q = new URLSearchParams(params);
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", API + "?" + q.toString(), true);
+    xhr.timeout = 10000;
+    xhr.onload = () => { try { resolve(JSON.parse(xhr.responseText)); } catch (e) { reject(e); } };
+    xhr.onerror = () => reject(new Error("net"));
+    xhr.ontimeout = () => reject(new Error("time"));
+    xhr.send();
+  });
 }
+
 async function load() {
-try {
-const data = await callApi({ action: "list" });
-if (data && data.status === "ok") drawTree(data.items || []);
-} catch (e) { drawTree([]); }
+  try {
+    const data = await callApi({ action: "list" });
+    if (data && data.status === "ok") drawTree(data.items || []);
+  } catch (e) { drawTree([]); }
 }
+
 addBtn.onclick = async () => {
-const vk = vkUserAuto || vkIn.textContent.trim();
-if (!vk.toLowerCase().includes("vk.com") && !vk.toLowerCase().includes("vk.ru/")) {
-msg.className = "msg err";
-msg.textContent = "Укажите ссылку вида vk.ru/ваш_ник или vk.com";
-return;
-}
-addBtn.disabled = true;
-addBtn.textContent = "Проверяем подписку...";
-const numId = vkUserAuto ? Number(vkUserAuto.replace(/\D/g, "")) : 0;
-if (numId) {
-const isMember = await checkSubscription(numId);
-if (!isMember) {
-window.open("vk.ru", "_blank");
-msg.className = "msg err";
-msg.textContent = "Подпишитесь на сообщество Tanabata и нажмите кнопку ещё раз!";
-addBtn.disabled = false;
-addBtn.textContent = "Добавить фигурку на витрину";
-return;
-}
-}
-addBtn.textContent = "Вешаем шарик...";
-try {
-const data = await callApi({ action: "add", vk: vk, design: curDes });
-if (data.status === "ok" || data.status === "duplicate") {
-mine = { ticket: data.ticket, vk: data.vk, design: data.design };
-localStorage.setItem("tanabata_ticket", JSON.stringify(mine));
-msg.className = data.status === "ok" ? "msg ok" : "msg err";
-msg.textContent = data.status === "ok" ? "Готово! Ваш билет: " + data.ticket : "Вы уже участвуете! Билет: " + data.ticket;
-await load();
-} else {
-msg.className = "msg err";
-msg.textContent = data.message || "Ошибка";
-}
-} catch (e) {
-msg.className = "msg err";
-msg.textContent = "Ошибка соединения с таблицей";
-} finally {
-addBtn.disabled = false;
-addBtn.textContent = "Добавить фигурку на витрину";
-}
+  const vk = vkUserAuto || vkIn.textContent.trim();
+  if (!vk.toLowerCase().includes("https://vk.com") && !vk.toLowerCase().includes("vk.ru/")) {
+    msg.className = "msg err";
+    msg.textContent = "Укажите ссылку вида vk.ru/ваш_ник или https://vk.com";
+    return;
+  }
+  addBtn.disabled = true;
+  addBtn.textContent = "Проверяем подписку...";
+  const numId = vkUserAuto ? Number(vkUserAuto.replace(/\D/g, "")) : 0;
+  if (numId) {
+    const isMember = await checkSubscription(numId);
+    if (!isMember) {
+      window.open("https://vk.ru", "_blank");
+      msg.className = "msg err";
+      msg.textContent = "Подпишитесь на сообщество Tanabata и нажмите кнопку ещё раз!";
+      addBtn.disabled = false;
+      addBtn.textContent = "Добавить фигурку на витрину";
+      return;
+    }
+  }
+  addBtn.textContent = "Вешаем шарик...";
+  try {
+    const data = await callApi({ action: "add", vk: vk, design: curDes });
+    if (data.status === "ok" || data.status === "duplicate") {
+      mine = { ticket: data.ticket, vk: data.vk, design: data.design };
+      localStorage.setItem("tanabata_ticket", JSON.stringify(mine));
+      msg.className = data.status === "ok" ? "msg ok" : "msg err";
+      msg.textContent = data.status === "ok" ? "Готово! Ваш билет: " + data.ticket : "Вы уже участвуете! Билет: " + data.ticket;
+      await load();
+    } else {
+      msg.className = "msg err";
+      msg.textContent = data.message || "Ошибка";
+    }
+  } catch (e) {
+    msg.className = "msg err";
+    msg.textContent = "Ошибка соединения с таблицей";
+  } finally {
+    addBtn.disabled = false;
+    addBtn.textContent = "Добавить фигурку на витрину";
+  }
 };
+
 initVkBridge();
 drawTree([]);
 load();
+</script>
+</body>
+</html>
