@@ -8,6 +8,8 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      overflow-x: hidden;
+      width: 100%;
       min-height: 100vh;
       color: #f8f7fc;
       background:
@@ -63,7 +65,14 @@
     .badge strong { color: #ffd166; font-weight: 800; }
 
     .grid { display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 22px; margin-bottom: 38px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 14px 10px 44px; }
+      .card { padding: 16px 12px; border-radius: 18px; }
+      .top { flex-direction: column; text-align: center; gap: 10px; }
+      .viewport { height: 460px; padding: 14px 4px 28px; }
+      .designs { grid-template-columns: repeat(2, 1fr); }
+    }
 
     .card {
       background: linear-gradient(160deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%);
@@ -339,9 +348,11 @@
 
       let idx = 0, r = 1;
       while (idx < list.length || r <= 8) {
-        const cap = Math.min(r, 11);
-        const prog = Math.min((r - 1) / 7, 1);
-        const minW = 86 + prog * 370;
+        const isMob = window.innerWidth < 600;
+const cap = Math.min(r, isMob ? 7 : 11);
+const prog = Math.min((r - 1) / 7, 1);
+const maxSpan = isMob ? Math.max(180, window.innerWidth - 105) : 370;
+const minW = Math.round(74 + prog * maxSpan);
 
         const row = document.createElement("div");
         row.style.cssText = "position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px;min-width:" + minW + "px;max-width:97%;padding:11px 20px 13px;margin-top:" + (r === 1 ? "0" : "-4px") + ";border-radius:28px 28px 44px 44px;background:linear-gradient(180deg,#1d7559 0%,#114d3b 62%,#093125 100%);border-top:2px solid rgba(166,234,209,0.5);border-bottom:3px solid #051e16;box-shadow:0 10px 18px rgba(0,0,0,0.45),inset 0 4px 10px rgba(255,255,255,0.12);z-index:" + (200 - r) + ";";
@@ -396,7 +407,7 @@
       host.appendChild(trunk);
 
       const snow = document.createElement("div");
-      snow.style.cssText = "width:230px;height:22px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffffff,#c2d7ed);box-shadow:0 0 22px rgba(255,255,255,0.35);";
+      snow.style.cssText = "width:170px;max-width:85%;height:22px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffffff,#c2d7ed);box-shadow:0 0 22px rgba(255,255,255,0.35);";
       host.appendChild(snow);
 
       if (mine) {
