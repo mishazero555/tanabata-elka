@@ -2,467 +2,355 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanabata — Зимняя витрина и розыгрыш</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tanabata — Новогодний розыгрыш</title>
   <style>
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
-      overflow-x: hidden;
+      padding: 0;
       width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       min-height: 100vh;
       color: #f8f7fc;
       background:
-        radial-gradient(ellipse at 18% 15%, rgba(245, 169, 202, 0.24), transparent 45%),
-        radial-gradient(ellipse at 82% 22%, rgba(56, 189, 248, 0.22), transparent 48%),
-        radial-gradient(ellipse at 50% 88%, rgba(255, 209, 102, 0.16), transparent 55%),
+        radial-gradient(ellipse at 20% 15%, rgba(245, 169, 202, 0.24), transparent 45%),
+        radial-gradient(ellipse at 80% 20%, rgba(56, 189, 248, 0.22), transparent 48%),
         linear-gradient(160deg, #080c1c 0%, #101836 52%, #1a244b 100%);
-      font-family: "Manrope", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .snow {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
       background-image:
-        radial-gradient(2.5px 2.5px at 40px 60px, rgba(255,255,255,0.85), transparent),
-        radial-gradient(3px 3px at 160px 120px, rgba(255,209,102,0.75), transparent),
-        radial-gradient(2px 2px at 260px 220px, rgba(245,169,202,0.75), transparent),
-        radial-gradient(2px 2px at 90px 270px, rgba(255,255,255,0.6), transparent);
+        radial-gradient(2px 2px at 40px 60px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(3px 3px at 160px 120px, rgba(255,209,102,0.7), transparent),
+        radial-gradient(2px 2px at 260px 220px, rgba(245,169,202,0.7), transparent);
       background-size: 300px 300px;
       animation: fall 13s linear infinite;
     }
     @keyframes fall { from { background-position: 0 0; } to { background-position: 60px 300px; } }
     @keyframes glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
-    .wrap { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 22px 16px 56px; }
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px 14px 48px; }
     .top {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 14px 20px; border-radius: 18px;
-      background: rgba(255,255,255,0.07); backdrop-filter: blur(16px);
+      padding: 12px 16px; border-radius: 16px;
+      background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
-    .brand { font-family: "Comfortaa", cursive; font-weight: 700; color: #ffd166; font-size: 1.18rem; text-shadow: 0 0 16px rgba(255,209,102,0.45); }
-    .brand span { color: #f8f7fc; font-weight: 400; font-size: 0.92rem; text-shadow: none; }
+    .brand { font-weight: 800; color: #ffd166; font-size: 1.1rem; }
+    .brand span { color: #f8f7fc; font-weight: 400; font-size: 0.88rem; }
     .vk-btn {
-      text-decoration: none; color: #141829; padding: 9px 16px; border-radius: 12px;
+      text-decoration: none; color: #141829; padding: 8px 14px; border-radius: 10px;
       background: linear-gradient(135deg, #ffd166, #f5a9ca);
-      font-size: 0.86rem; font-weight: 800; box-shadow: 0 4px 16px rgba(255,209,102,0.35);
+      font-size: 0.84rem; font-weight: 800; white-space: nowrap;
     }
 
-    .hero { text-align: center; max-width: 740px; margin: 0 auto 30px; }
+    .hero { text-align: center; max-width: 720px; margin: 0 auto 24px; padding: 0 4px; }
     .hero h1 {
-      font-family: "Comfortaa", cursive; font-size: clamp(1.6rem, 4vw, 2.45rem); margin: 0 0 12px;
-      background: linear-gradient(90deg, #ffffff 0%, #ffd166 50%, #f5a9ca 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: clamp(1.4rem, 4.5vw, 2.3rem); line-height: 1.25; margin: 0 0 10px;
+      color: #ffd166;
     }
-    .hero p { color: #bcc6e0; margin: 0 0 18px; font-size: 1.02rem; }
+    .hero p { color: #bcc6e0; margin: 0 0 14px; font-size: 0.95rem; line-height: 1.45; }
     .badge {
-      display: inline-flex; gap: 14px; flex-wrap: wrap; justify-content: center;
-      padding: 10px 20px; border-radius: 99px;
+      display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      padding: 8px 16px; border-radius: 99px;
       background: rgba(255,255,255,0.08); border: 1px solid rgba(255,209,102,0.35);
-      box-shadow: 0 0 24px rgba(255,209,102,0.16); font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     .badge strong { color: #ffd166; font-weight: 800; }
 
-    .grid { display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 22px; margin-bottom: 38px; }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-      .wrap { padding: 14px 10px 44px; }
-      .card { padding: 16px 12px; border-radius: 18px; }
-      .top { flex-direction: column; text-align: center; gap: 10px; }
-      .viewport { height: 460px; padding: 14px 4px 28px; }
-      .designs { grid-template-columns: repeat(2, 1fr); }
-      h1 { font-size: 1.45rem !important; }
-    }
-
+    .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 30px; }
     .card {
-      background: linear-gradient(160deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 22px; padding: 22px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px; padding: 18px;
     }
-    .tree-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
-    .tree-head h2, .card h2 { font-family: "Comfortaa", cursive; font-size: 1.18rem; margin: 0 0 8px; }
+    .tree-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .tree-head h2, .card h2 { font-size: 1.12rem; margin: 0 0 6px; font-weight: 800; }
     .mini {
-      background: rgba(255,209,102,0.14); border: 1px solid rgba(255,209,102,0.4);
-      color: #ffd166; border-radius: 10px; padding: 6px 12px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+      background: rgba(255,209,102,0.16); border: 1px solid rgba(255,209,102,0.45);
+      color: #ffd166; border-radius: 9px; padding: 6px 10px; cursor: pointer; font-size: 0.8rem; font-weight: 700;
     }
 
     .viewport {
-      height: 550px; overflow-y: auto; border-radius: 18px;
-      background:
-        radial-gradient(circle at 50% 42px, rgba(255,209,102,0.28), transparent 44%),
-        radial-gradient(ellipse at 50% 100%, rgba(166,234,209,0.18), transparent 45%),
-        linear-gradient(180deg, #070b1a 0%, #0e1736 65%, #14244b 100%);
-      border: 1px solid rgba(255,209,102,0.25); padding: 14px 8px 34px;
+      width: 100%; height: 480px; overflow-y: auto; overflow-x: hidden; border-radius: 16px;
+      background: linear-gradient(180deg, #070b1a 0%, #0e1736 65%, #14244b 100%);
+      border: 1px solid rgba(255,209,102,0.25); padding: 14px 6px 28px;
       scroll-behavior: smooth;
     }
-    .viewport::-webkit-scrollbar { width: 7px; }
-    .viewport::-webkit-scrollbar-thumb { background: rgba(255,209,102,0.45); border-radius: 8px; }
-
     .tree-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; }
-    .orb-g { cursor: pointer; transition: opacity 0.2s; }
-    .orb-g:hover { opacity: 0.88; }
-    .orb-mine { filter: drop-shadow(0 0 8px #ffd166) drop-shadow(0 0 14px #ffd166); }
     .garland-dot { animation: glow 2.2s infinite ease-in-out; }
 
-    .stack { display: flex; flex-direction: column; gap: 18px; }
-    .sub { color: #bcc6e0; font-size: 0.88rem; margin: 0 0 14px; }
-    .lbl { font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; display: block; }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .sub { color: #bcc6e0; font-size: 0.86rem; margin: 0 0 12px; }
+    .lbl { font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; display: block; }
     .vk-in {
-      width: 100%; min-height: 45px; padding: 11px 13px; border-radius: 13px;
-      background: rgba(7, 11, 26, 0.78); border: 1px solid rgba(255,255,255,0.2); color: #fff;
-      margin-bottom: 14px; outline: none; font-size: 0.95rem;
+      width: 100%; min-height: 44px; padding: 11px 12px; border-radius: 12px;
+      background: rgba(7, 11, 26, 0.82); border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      margin-bottom: 14px; outline: none; font-size: 0.92rem; word-break: break-all;
     }
-    .vk-in:focus { border-color: #ffd166; box-shadow: 0 0 16px rgba(255,209,102,0.22); }
     .vk-in:empty::before { content: attr(data-ph); color: #677391; }
 
-    .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .designs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
     .opt {
-      padding: 10px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      padding: 10px 6px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.16);
       background: rgba(255,255,255,0.05); color: #fff; cursor: pointer; font-weight: 700; font-size: 0.84rem;
     }
     .opt.act {
-      border-color: #ffd166; background: linear-gradient(135deg, rgba(255,209,102,0.24), rgba(245,169,202,0.18));
-      color: #ffd166; box-shadow: 0 0 16px rgba(255,209,102,0.22);
+      border-color: #ffd166; background: rgba(255,209,102,0.22); color: #ffd166;
     }
 
     .btn-main {
-      width: 100%; padding: 14px; border: none; border-radius: 14px;
+      width: 100%; padding: 13px; border: none; border-radius: 13px;
       background: linear-gradient(135deg, #ffd166, #f5a9ca); color: #141829;
-      font-weight: 800; font-size: 0.98rem; cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255,209,102,0.35);
+      font-weight: 800; font-size: 0.95rem; cursor: pointer;
     }
-    .msg { margin-top: 10px; padding: 10px; border-radius: 10px; font-size: 0.86rem; display: none; }
+    .msg { margin-top: 10px; padding: 10px; border-radius: 10px; font-size: 0.85rem; display: none; }
     .msg.err { display: block; background: rgba(239,68,68,0.22); border: 1px solid #ef4444; color: #fecaca; }
     .msg.ok { display: block; background: rgba(16,185,129,0.22); border: 1px solid #10b981; color: #a7f3d0; }
-    .rules { margin: 14px 0 0; padding-left: 18px; color: #bcc6e0; font-size: 0.82rem; }
+    .rules { margin: 12px 0 0; padding-left: 18px; color: #bcc6e0; font-size: 0.82rem; line-height: 1.4; }
 
     .ticket-box {
       border-color: rgba(255,209,102,0.5);
-      background: linear-gradient(145deg, rgba(255,209,102,0.15), rgba(245,169,202,0.1));
+      background: linear-gradient(145deg, rgba(255,209,102,0.14), rgba(245,169,202,0.09));
     }
-    .t-num {
-      font-family: "Comfortaa", cursive; font-size: 2.15rem; font-weight: 700; color: #ffd166;
-      text-shadow: 0 0 18px rgba(255,209,102,0.45); margin: 6px 0 10px;
-    }
-    .t-meta { font-size: 0.86rem; color: #bcc6e0; margin-bottom: 12px; word-break: break-all; }
+    .t-num { font-size: 2rem; font-weight: 800; color: #ffd166; margin: 4px 0 8px; }
+    .t-meta { font-size: 0.85rem; color: #bcc6e0; margin-bottom: 12px; word-break: break-all; }
     .t-meta span { color: #fff; font-weight: 700; }
     .copy-btn {
-      width: 100%; padding: 10px; border-radius: 12px; border: 1px solid #ffd166;
-      background: rgba(255,209,102,0.1); color: #ffd166; font-weight: 800; cursor: pointer;
+      width: 100%; padding: 10px; border-radius: 11px; border: 1px solid #ffd166;
+      background: rgba(255,209,102,0.12); color: #ffd166; font-weight: 800; cursor: pointer;
     }
 
-    .prizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    @media (max-width: 760px) { .prizes { grid-template-columns: 1fr; } }
-    .p-tag { color: #ffd166; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 6px; text-transform: uppercase; }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p.muted { margin: 0; color: #bcc6e0; font-size: 0.88rem; }
+    .prizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .p-tag { color: #ffd166; font-size: 0.76rem; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .card p.muted { margin: 0; color: #bcc6e0; font-size: 0.86rem; }
     .tip {
-      position: fixed; z-index: 99; background: rgba(13, 19, 38, 0.95); border: 1px solid #ffd166;
-      padding: 8px 12px; border-radius: 12px; font-size: 0.82rem; pointer-events: none; display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      position: fixed; z-index: 99; background: #0d1326; border: 1px solid #ffd166;
+      padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; pointer-events: none; display: none;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .prizes { grid-template-columns: 1fr; }
+      .top { flex-direction: column; text-align: center; }
+      .wrap { padding: 12px 10px 40px; }
+      .card { padding: 15px 12px; }
+      .viewport { height: 420px; }
+      .designs { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
-
 </head>
-<body>
-  <div class="snow"></div>
-  <div class="tip" id="tip"></div>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">✦ Tanabata <span>— оригинальные аниме-фигурки</span></div>
-      <a class="vk-btn" href="https://vk.ru/tanabata_figure" target="_blank" rel="noopener">Страница ВКонтакте</a>
-    </div>
-
-    <div class="hero">
-      <h1>Оригинальные аниме-фигурки для коллекции</h1>
-      <p>Выбирай любимый дизайн, вешай свою фигурку на зимнюю ёлку и участвуй в розыгрыше призов 31 декабря.</p>
-      <div class="badge">
-        <span><strong id="cnt">0</strong> из <strong>1000</strong> фигурок на витрине</span>
-        <span>•</span>
-        <span id="timer">Розыгрыш 31 декабря</span>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card">
-        <div class="tree-head">
-          <h2>Зимняя ёлка участников</h2>
-          <div>
-            <button type="button" class="mini" id="findBtn" style="display:none;">Мой шарик</button>
-            <button type="button" class="mini" id="downBtn">Вниз ↓</button>
-          </div>
-        </div>
-        <div class="viewport" id="vp">
-          <div class="tree-wrap" id="treeHost"></div>
-        </div>
-      </div>
-
-      <div class="stack">
-        <div class="card">
-          <h2>Добавь свою фигурку</h2>
-          <p class="sub">Оставь ссылку на свою страницу ВКонтакте и выбери оформление.</p>
-          <span class="lbl">Ссылка на страницу ВКонтакте</span>
-          <div class="vk-in" id="vkIn" contenteditable="true" data-ph="https://vk.ru"></div>
-          <span class="lbl">Выбери дизайн фигурки</span>
-          <div class="designs" id="desBox">
-            <button type="button" class="opt act" data-d="neko">◒ Неко</button>
-            <button type="button" class="opt" data-d="star">★ Звезда</button>
-            <button type="button" class="opt" data-d="crystal">◆ Кристалл</button>
-            <button type="button" class="opt" data-d="bow">✦ Бантик</button>
-            <button type="button" class="opt" data-d="pattern">❄ Узор</button>
-          </div>
-          <button type="button" class="btn-main" id="addBtn">Добавить фигурку на витрину</button>
-          <div class="msg" id="msg"></div>
-          <ul class="rules">
-            <li>Участвовать могут подписчики <a href="https://vk.ru" target="_blank" style="color:#ffd166;">страницы ВКонтакте</a>.</li>
-            <li>Одна ссылка — одна фигурка участника (всего 1000 мест).</li>
-            <li>Победители будут выбраны случайно 31 декабря.</li>
-          </ul>
-        </div>
-
-        <div class="card ticket-box">
-          <h2>Твой билет участника</h2>
-          <div class="t-num" id="tNum">—</div>
-          <div class="t-meta">
-            Страница ВК: <span id="tVk">не указана</span><br />
-            Дизайн: <span id="tDes">не выбран</span>
-          </div>
-          <button type="button" class="copy-btn" id="copyBtn" disabled>Скопировать номер билета</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="prizes">
-      <div class="card"><div class="p-tag">01 · Главный приз</div><h3>Лимитированная фигурка</h3><p class="muted">Оригинальная аниме-фигурка из лимитированной серии.</p></div>
-      <div class="card"><div class="p-tag">02 · Второй приз</div><h3>Коллекционная фигурка</h3><p class="muted">Коллекционная фигурка для домашней витрины.</p></div>
-      <div class="card"><div class="p-tag">03 · Третий приз</div><h3>Набор аксессуаров</h3><p class="muted">Набор тематических аксессуаров для коллекционеров.</p></div>
-    </div>
-  </div>
+<body style="margin:0;background:#080c1c;">
 <script>
-    const API = "https://functions.yandexcloud.net/d4el30ipivmkcr35sjnj";
-    const DES = {
-      neko: { n: "◒ Неко", i: "◒", bg: "radial-gradient(circle at 30% 30%, #ffdfee, #e85d99 65%, #9e2458)", sh: "rgba(232,93,153,0.6)" },
-      star: { n: "★ Звезда", i: "★", bg: "radial-gradient(circle at 30% 30%, #fff6c2, #f59e0b 65%, #b45309)", sh: "rgba(245,158,11,0.6)" },
-      crystal: { n: "◆ Кристалл", i: "◆", bg: "radial-gradient(circle at 30% 30%, #d6f9ff, #0ea5e9 65%, #0369a1)", sh: "rgba(14,165,233,0.6)" },
-      bow: { n: "✦ Бантик", i: "✦", bg: "radial-gradient(circle at 30% 30%, #ffd6d6, #ef4444 65%, #991b1b)", sh: "rgba(239,68,68,0.6)" },
-      pattern: { n: "❄ Узор", i: "❄", bg: "radial-gradient(circle at 30% 30%, #d4ffea, #10b981 65%, #047857)", sh: "rgba(16,185,129,0.6)" }
-    };
-    let curDes = "neko";
-    let mine = JSON.parse(localStorage.getItem("tanabata_ticket") || "null");
-    let vkUserAuto = "";
+const L = '<', R = '>';
+const bodyMarkup = [
+  L+'div class="snow"'+R+L+'/div'+R,
+  L+'div class="tip" id="tip"'+R+L+'/div'+R,
+  L+'div class="wrap"'+R,
+  L+'div class="top"'+R+L+'div class="brand"'+R+'✦ Tanabata '+L+'span'+R+'— оригинальные аниме-фигурки'+L+'/span'+R+L+'/div'+R+L+'a class="vk-btn" href="https://vk.ru" target="_blank" rel="noopener"'+R+'Сообщество ВК'+L+'/a'+R+L+'/div'+R,
+  L+'div class="hero"'+R+L+'h1'+R+'Оригинальные аниме-фигурки для коллекции'+L+'/h1'+R+L+'p'+R+'Выбирай дизайн, вешай фигурку на зимнюю ёлку и участвуй в розыгрыше призов 31 декабря.'+L+'/p'+R+L+'div class="badge"'+R+L+'span'+R+L+'strong id="cnt"'+R+'0'+L+'/strong'+R+' из '+L+'strong'+R+'1000'+L+'/strong'+R+' на ёлке'+L+'/span'+R+L+'span'+R+'•'+L+'/span'+R+L+'span'+R+'Итоги 31 декабря'+L+'/span'+R+L+'/div'+R+L+'/div'+R,
+  L+'div class="grid"'+R,
+  L+'div class="card"'+R+L+'div class="tree-head"'+R+L+'h2'+R+'Зимняя ёлка участников'+L+'/h2'+R+L+'div'+R+L+'button type="button" class="mini" id="findBtn" style="display:none"'+R+'Мой шарик'+L+'/button'+R+' '+L+'button type="button" class="mini" id="downBtn"'+R+'Вниз ↓'+L+'/button'+R+L+'/div'+R+L+'/div'+R+L+'div class="viewport" id="vp"'+R+L+'div class="tree-wrap" id="treeHost"'+R+L+'/div'+R+L+'/div'+R+L+'/div'+R,
+  L+'div class="stack"'+R,
+  L+'div class="card"'+R+L+'h2'+R+'Добавь свою фигурку'+L+'/h2'+R+L+'p class="sub"'+R+'Оставь ссылку на страницу ВК и выбери оформление.'+L+'/p'+R+L+'span class="lbl"'+R+'Страница ВКонтакте'+L+'/span'+R+L+'div class="vk-in" id="vkIn" contenteditable="true" data-ph="https://vk.ru"'+R+L+'/div'+R+L+'span class="lbl"'+R+'Дизайн фигурки'+L+'/span'+R+L+'div class="designs" id="desBox"'+R+L+'button type="button" class="opt act" data-d="neko"'+R+'◒ Неко'+L+'/button'+R+L+'button type="button" class="opt" data-d="star"'+R+'★ Звезда'+L+'/button'+R+L+'button type="button" class="opt" data-d="crystal"'+R+'◆ Кристалл'+L+'/button'+R+L+'button type="button" class="opt" data-d="bow"'+R+'✦ Бантик'+L+'/button'+R+L+'button type="button" class="opt" data-d="pattern"'+R+'❄ Узор'+L+'/button'+R+L+'/div'+R+L+'button type="button" class="btn-main" id="addBtn"'+R+'Добавить фигурку на витрину'+L+'/button'+R+L+'div class="msg" id="msg"'+R+L+'/div'+R+L+'ul class="rules"'+R+L+'li'+R+'Только для подписчиков '+L+'a href="https://vk.ru" target="_blank" style="color:#ffd166"'+R+'сообщества Tanabata'+L+'/a'+R+'.'+L+'/li'+R+L+'li'+R+'Одна страница — один шарик (до 1000 мест).'+L+'/li'+R+L+'li'+R+'Случайный выбор победителей 31 декабря.'+L+'/li'+R+L+'/ul'+R+L+'/div'+R,
+  L+'div class="card ticket-box"'+R+L+'h2'+R+'Твой билет участника'+L+'/h2'+R+L+'div class="t-num" id="tNum"'+R+'—'+L+'/div'+R+L+'div class="t-meta"'+R+'Страница ВК: '+L+'span id="tVk"'+R+'не указана'+L+'/span'+R+L+'br'+R+'Дизайн: '+L+'span id="tDes"'+R+'не выбран'+L+'/span'+R+L+'/div'+R+L+'button type="button" class="copy-btn" id="copyBtn" disabled'+R+'Скопировать номер билета'+L+'/button'+R+L+'/div'+R,
+  L+'/div'+R+L+'/div'+R,
+  L+'div class="prizes"'+R+L+'div class="card"'+R+L+'div class="p-tag"'+R+'01 · Главный приз'+L+'/div'+R+L+'h3'+R+'Лимитированная фигурка'+L+'/h3'+R+L+'p class="muted"'+R+'Оригинальная аниме-фигурка из лимитированной серии.'+L+'/p'+R+L+'/div'+R+L+'div class="card"'+R+L+'div class="p-tag"'+R+'02 · Второй приз'+L+'/div'+R+L+'h3'+R+'Коллекционная фигурка'+L+'/h3'+R+L+'p class="muted"'+R+'Коллекционная фигурка для домашней витрины.'+L+'/p'+R+L+'/div'+R+L+'div class="card"'+R+L+'div class="p-tag"'+R+'03 · Третий приз'+L+'/div'+R+L+'h3'+R+'Набор аксессуаров'+L+'/h3'+R+L+'p class="muted"'+R+'Набор тематических аксессуаров для коллекционеров.'+L+'/p'+R+L+'/div'+R+L+'/div'+R,
+  L+'/div'+R
+].join('');
+document.body.insertAdjacentHTML('afterbegin', bodyMarkup);
 
-    const host = document.getElementById("treeHost");
-    const vp = document.getElementById("vp");
-    const tip = document.getElementById("tip");
-    const vkIn = document.getElementById("vkIn");
-    const msg = document.getElementById("msg");
-    const addBtn = document.getElementById("addBtn");
+const API = "https://functions.yandexcloud.net/d4el30ipivmkcr35sjnj";
+const DES = {
+  neko: { n: "◒ Неко", i: "◒", bg: "radial-gradient(circle at 30% 30%, #ffdfee, #e85d99 65%, #9e2458)" },
+  star: { n: "★ Звезда", i: "★", bg: "radial-gradient(circle at 30% 30%, #fff6c2, #f59e0b 65%, #b45309)" },
+  crystal: { n: "◆ Кристалл", i: "◆", bg: "radial-gradient(circle at 30% 30%, #d6f9ff, #0ea5e9 65%, #0369a1)" },
+  bow: { n: "✦ Бантик", i: "✦", bg: "radial-gradient(circle at 30% 30%, #ffd6d6, #ef4444 65%, #991b1b)" },
+  pattern: { n: "❄ Узор", i: "❄", bg: "radial-gradient(circle at 30% 30%, #d4ffea, #10b981 65%, #047857)" }
+};
+let curDes = "neko";
+let mine = JSON.parse(localStorage.getItem("tanabata_ticket") || "null");
+let vkUserAuto = "";
 
-    function callApi(params) {
-      return new Promise((resolve, reject) => {
-        const q = new URLSearchParams(params);
-        const xhr = new XMLHttpRequest();
-        xhr.open("GET", API + "?" + q.toString(), true);
-        xhr.timeout = 10000;
-        xhr.onload = () => {
-          try {
-            resolve(JSON.parse(xhr.responseText));
-          } catch (e) {
-            reject(e);
-          }
-        };
-        xhr.onerror = () => reject(new Error("net_err"));
-        xhr.ontimeout = () => reject(new Error("timeout"));
-        xhr.send();
-      });
-    }
+const host = document.getElementById("treeHost");
+const vp = document.getElementById("vp");
+const tip = document.getElementById("tip");
+const vkIn = document.getElementById("vkIn");
+const msg = document.getElementById("msg");
+const addBtn = document.getElementById("addBtn");
 
-        function onMsg(e) {
-          const d = e.data;
-          if (!d || typeof d !== "object") return;
-          if (d.handler === method && d.params && d.params.request_id === reqId) {
-            clearTimeout(timer);
-            window.removeEventListener("message", onMsg);
-            if (d.params.error_type) reject(d.params);
-            else resolve(d.params);
-          }
-        }
-
-        window.addEventListener("message", onMsg);
-
-        if (window.AndroidBridge && typeof window.AndroidBridge[method] === "function") {
-          window.AndroidBridge[method](JSON.stringify(payload));
-        } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[method]) {
-          window.webkit.messageHandlers[method].postMessage(payload);
-        } else if (window.parent !== window) {
-          window.parent.postMessage({ handler: method, params: payload, type: "vk-connect" }, "*");
-        } else {
-          clearTimeout(timer);
-          window.removeEventListener("message", onMsg);
-          reject("not_in_vk");
-        }
-      });
-    }
-
-    async function initVkBridge() {
-      try {
-        await vkCall("VKWebAppInit", {});
-        const user = await vkCall("VKWebAppGetUserInfo", {});
-        if (user && user.id) {
-          vkUserAuto = "https://vk.com" + user.id;
-          vkIn.textContent = vkUserAuto + " (" + user.first_name + " " + user.last_name + ")";
-          vkIn.contentEditable = "false";
-          vkIn.style.opacity = "0.85";
-          vkIn.style.borderColor = "#ffd166";
-        }
-      } catch (e) {}
-    }
-
-    async function checkSubscription(userId) {
-      if (!userId) return true;
-      try {
-        const tokenRes = await vkCall("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
-        const memberRes = await vkCall("VKWebAppCallAPIMethod", {
-          method: "groups.isMember",
-          params: {
-            group_id: "tanabata_figure",
-            user_id: userId,
-            v: "5.199",
-            access_token: tokenRes.access_token
-          }
-        });
-        return memberRes.response === 1;
-      } catch (e) {
-        return true;
+function vkCall(method, params) {
+  return new Promise((resolve, reject) => {
+    const reqId = "vk_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+    const payload = Object.assign({ request_id: reqId }, params || {});
+    const timer = setTimeout(() => { window.removeEventListener("message", onMsg); reject("timeout"); }, 6000);
+    function onMsg(e) {
+      const d = e.data;
+      if (d && typeof d === "object" && d.handler === method && d.params && d.params.request_id === reqId) {
+        clearTimeout(timer);
+        window.removeEventListener("message", onMsg);
+        if (d.params.error_type) reject(d.params); else resolve(d.params);
       }
     }
+    window.addEventListener("message", onMsg);
+    if (window.AndroidBridge && typeof window.AndroidBridge[method] === "function") {
+      window.AndroidBridge[method](JSON.stringify(payload));
+    } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[method]) {
+      window.webkit.messageHandlers[method].postMessage(payload);
+    } else if (window.parent !== window) {
+      window.parent.postMessage({ handler: method, params: payload, type: "vk-connect" }, "*");
+    } else {
+      clearTimeout(timer); window.removeEventListener("message", onMsg); reject("not_in_vk");
+    }
+  });
+}
 
-    document.querySelectorAll(".opt").forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll(".opt").forEach(x => x.classList.remove("act"));
-        b.classList.add("act");
-        curDes = b.dataset.d;
-      };
+async function initVkBridge() {
+  try {
+    await vkCall("VKWebAppInit", {});
+    const user = await vkCall("VKWebAppGetUserInfo", {});
+    if (user && user.id) {
+      vkUserAuto = "https://vk.com" + user.id;
+      vkIn.textContent = vkUserAuto + " (" + user.first_name + " " + user.last_name + ")";
+      vkIn.contentEditable = "false";
+      vkIn.style.opacity = "0.85";
+      vkIn.style.borderColor = "#ffd166";
+    }
+  } catch (e) {}
+}
+
+async function checkSubscription(userId) {
+  if (!userId) return true;
+  try {
+    const tokenRes = await vkCall("VKWebAppGetAuthToken", { app_id: 54942021, scope: "" });
+    const memberRes = await vkCall("VKWebAppCallAPIMethod", {
+      method: "groups.isMember",
+      params: { group_id: "tanabata_figure", user_id: userId, v: "5.199", access_token: tokenRes.access_token }
     });
+    return memberRes.response === 1;
+  } catch (e) { return true; }
+}
 
-    function drawTree(list) {
-      host.innerHTML = "";
-      document.getElementById("cnt").textContent = list.length;
+document.querySelectorAll(".opt").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll(".opt").forEach(x => x.classList.remove("act"));
+    b.classList.add("act");
+    curDes = b.dataset.d;
+  };
+});
 
-      const star = document.createElement("div");
-      star.textContent = "★";
-      star.style.cssText = "font-size:46px;line-height:1;color:#ffe07d;text-shadow:0 0 14px #ffd166,0 0 32px #ff9f1c;margin-bottom:-6px;z-index:3;user-select:none;";
-      host.appendChild(star);
+function drawTree(list) {
+  host.innerHTML = "";
+  document.getElementById("cnt").textContent = list.length;
 
-      let idx = 0, r = 1;
-      while (idx < list.length || r <= 8) {
-        const isMob = window.innerWidth < 600;
-const cap = Math.min(r, isMob ? 7 : 11);
-const prog = Math.min((r - 1) / 7, 1);
-const maxSpan = isMob ? Math.max(180, window.innerWidth - 105) : 370;
-const minW = Math.round(74 + prog * maxSpan);
+  const star = document.createElement("div");
+  star.textContent = "★";
+  star.style.cssText = "font-size:40px;line-height:1;color:#ffe07d;text-shadow:0 0 14px #ffd166;margin-bottom:-4px;user-select:none;";
+  host.appendChild(star);
 
-        const row = document.createElement("div");
-                row.style.cssText = "position:relative;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;width:" + minW + "px;max-width:96%;padding:10px 14px;margin-top:" + (r === 1 ? "0" : "-3px") + ";border-radius:24px;background:#135440;border-top:2px solid #2b8a6b;border-bottom:3px solid #08291f;box-shadow:0 6px 14px rgba(0,0,0,0.4);";
+  const isMob = window.innerWidth < 600;
+  let idx = 0, r = 1;
+  while (idx < list.length || r <= 8) {
+    const cap = Math.min(r, isMob ? 7 : 11);
+    const prog = Math.min((r - 1) / 7, 1);
+    const maxW = isMob ? Math.min(310, window.innerWidth - 70) : 440;
+    const minW = Math.round(70 + prog * (maxW - 70));
 
-        const gar = document.createElement("div");
-        gar.style.cssText = "position:absolute;top:4px;left:16px;right:16px;height:4px;background-image:radial-gradient(circle,#ffd166 2px,transparent 2.5px),radial-gradient(circle,#f5a9ca 2px,transparent 2.5px);background-size:24px 4px;background-position:0 0,12px 0;opacity:0.8;pointer-events:none;";
-        row.appendChild(gar);
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;width:" + minW + "px;max-width:96%;padding:9px 12px;margin-top:" + (r === 1 ? "0" : "-3px") + ";border-radius:22px;background:#135440;border-top:2px solid #2b8a6b;border-bottom:3px solid #08291f;box-shadow:0 5px 12px rgba(0,0,0,0.4);";
 
-        let hasItems = false;
-        for (let s = 0; s < cap; s++) {
-          if (idx < list.length) {
-            hasItems = true;
-            const p = list[idx++];
-            const d = DES[p.design] || DES.neko;
-            const isM = mine && mine.ticket === p.ticket;
+    let hasItems = false;
+    for (let s = 0; s < cap; s++) {
+      if (idx < list.length) {
+        hasItems = true;
+        const p = list[idx++];
+        const d = DES[p.design] || DES.neko;
+        const isM = mine && mine.ticket === p.ticket;
 
-            const orb = document.createElement("div");
-            orb.textContent = d.i;
-            orb.style.cssText = "position:relative;width:35px;height:35px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#141829;cursor:pointer;border:1.5px solid rgba(255,255,255,0.8);background:" + d.bg + ";box-shadow:0 4px 12px " + d.sh + ",inset -3px -3px 6px rgba(0,0,0,0.28),inset 3px 3px 6px rgba(255,255,255,0.55);user-select:none;";
-            if (isM) {
-              orb.id = "myOrb";
-              orb.style.outline = "3px solid #ffd166";
-              orb.style.outlineOffset = "2px";
-              orb.style.boxShadow = "0 0 22px #ffd166";
-            }
-
-            const capPin = document.createElement("div");
-            capPin.style.cssText = "position:absolute;top:-5px;width:8px;height:4px;background:#ffd166;border-radius:2px;";
-            orb.appendChild(capPin);
-
-            orb.onmouseenter = () => {
-              tip.style.display = "block";
-              tip.innerHTML = "<b style='color:#ffd166'>" + p.ticket + "</b> · " + d.n + "<br>" + p.vk.replace(/^https?:\/\//, "");
-            };
-            orb.onmousemove = e => { tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 46) + "px"; };
-            orb.onmouseleave = () => { tip.style.display = "none"; };
-            row.appendChild(orb);
-          } else if (list.length === 0 && r <= 8) {
-            hasItems = true;
-            const dot = document.createElement("div");
-            dot.className = "garland-dot";
-            dot.style.cssText = "width:9px;height:9px;border-radius:50%;background:#ffd166;box-shadow:0 0 10px #ffd166;animation-delay:" + ((r + s) * 0.2) + "s;";
-            row.appendChild(dot);
-          }
+        const orb = document.createElement("div");
+        orb.textContent = d.i;
+        orb.style.cssText = "width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#141829;cursor:pointer;border:1.5px solid rgba(255,255,255,0.85);background:" + d.bg + ";user-select:none;";
+        if (isM) {
+          orb.id = "myOrb";
+          orb.style.outline = "3px solid #ffd166";
+          orb.style.outlineOffset = "2px";
         }
-        if (hasItems) host.appendChild(row);
-        if (++r > 130) break;
-      }
-
-      const trunk = document.createElement("div");
-      trunk.style.cssText = "width:56px;height:40px;background:linear-gradient(90deg,#3b2219,#633b2b,#2e1912);border-radius:0 0 10px 10px;margin-top:-2px;box-shadow:0 8px 16px rgba(0,0,0,0.5);";
-      host.appendChild(trunk);
-
-      const snow = document.createElement("div");
-      snow.style.cssText = "width:170px;max-width:85%;height:22px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#ffffff,#c2d7ed);box-shadow:0 0 22px rgba(255,255,255,0.35);";
-      host.appendChild(snow);
-
-      if (mine) {
-        document.getElementById("tNum").textContent = mine.ticket;
-        document.getElementById("tVk").textContent = mine.vk;
-        document.getElementById("tDes").textContent = (DES[mine.design] || DES.neko).n;
-        document.getElementById("copyBtn").disabled = false;
-        document.getElementById("findBtn").style.display = "inline-block";
+        orb.onmouseenter = () => {
+          tip.style.display = "block";
+          tip.innerHTML = "<b style='color:#ffd166'>" + p.ticket + "</b> · " + d.n + "<br>" + p.vk.replace(/^https?:\/\//, "");
+        };
+        orb.onmousemove = e => { tip.style.left = (e.clientX + 10) + "px"; tip.style.top = (e.clientY - 42) + "px"; };
+        orb.onmouseleave = () => { tip.style.display = "none"; };
+        row.appendChild(orb);
+      } else if (list.length === 0 && r <= 8) {
+        hasItems = true;
+        const dot = document.createElement("div");
+        dot.className = "garland-dot";
+        dot.style.cssText = "width:8px;height:8px;border-radius:50%;background:#ffd166;box-shadow:0 0 8px #ffd166;animation-delay:" + ((r + s) * 0.2) + "s;";
+        row.appendChild(dot);
       }
     }
+    if (hasItems) host.appendChild(row);
+    if (++r > 150) break;
+  }
 
-    document.getElementById("downBtn").onclick = () => { vp.scrollTop = vp.scrollHeight; };
-    document.getElementById("findBtn").onclick = () => {
-      const el = document.getElementById("myOrb");
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    };
-    document.getElementById("copyBtn").onclick = () => {
-      if (!mine) return;
-      navigator.clipboard.writeText(mine.ticket);
-      const b = document.getElementById("copyBtn");
-      b.textContent = "Номер скопирован!";
-      setTimeout(() => { b.textContent = "Скопировать номер билета"; }, 2000);
-    };
-
-    async function callApi(params) {
-      const q = new URLSearchParams(params);
-      const res = await fetch(API + "?" + q.toString());
-      return await res.json();
-    }
-
-    async function load() {
-      try {
-        const data = await callApi({ action: "list" });
-        if (data && data.status === "ok") drawTree(data.items || []);
-      } catch (e) { drawTree([]); }
-    }
-
-    addBtn.onclick = async () => {
-      const vk = vkUserAuto || vkIn.textContent.trim();
-      if (!vk.toLowerCase().includes("https://vk.com") && !vk.toLowerCase().includes("vk.ru/")) {
-        msg.className = "msg err";
-        msg.textContent = "Укажите ссылку вида vk.ru/ваш_ник или https://vk.com";
-        return;
-      }
+  const trunk = document.createElement("div");
+trunk.style.cssText = "width:48px;height:34px;background:#4a2c20;border-radius:0 0 8px 8px;margin-top:-2px;";
+host.appendChild(trunk);
+const snow = document.createElement("div");
+snow.style.cssText = "width:160px;max-width:80%;height:18px;margin-top:-6px;border-radius:50%;background:#e6f0fa;box-shadow:0 0 16px rgba(255,255,255,0.3);";
+host.appendChild(snow);
+if (mine) {
+document.getElementById("tNum").textContent = mine.ticket;
+document.getElementById("tVk").textContent = mine.vk;
+document.getElementById("tDes").textContent = (DES[mine.design] || DES.neko).n;
+document.getElementById("copyBtn").disabled = false;
+document.getElementById("findBtn").style.display = "inline-block";
+}
+}
+document.getElementById("downBtn").onclick = () => { vp.scrollTop = vp.scrollHeight; };
+document.getElementById("findBtn").onclick = () => {
+const el = document.getElementById("myOrb");
+if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+document.getElementById("copyBtn").onclick = () => {
+if (!mine) return;
+navigator.clipboard.writeText(mine.ticket);
+const b = document.getElementById("copyBtn");
+b.textContent = "Скопировано!";
+setTimeout(() => { b.textContent = "Скопировать номер билета"; }, 2000);
+};
+function callApi(params) {
+return new Promise((resolve, reject) => {
+const q = new URLSearchParams(params);
+const xhr = new XMLHttpRequest();
+xhr.open("GET", API + "?" + q.toString(), true);
+xhr.timeout = 10000;
+xhr.onload = () => { try { resolve(JSON.parse(xhr.responseText)); } catch (e) { reject(e); } };
+xhr.onerror = () => reject(new Error("net"));
+xhr.ontimeout = () => reject(new Error("time"));
+xhr.send();
+});
+}
+async function load() {
+try {
+const data = await callApi({ action: "list" });
+if (data && data.status === "ok") drawTree(data.items || []);
+} catch (e) { drawTree([]); }
+}
+addBtn.onclick = async () => {
+const vk = vkUserAuto || vkIn.textContent.trim();
+if (!vk.toLowerCase().includes("vk.com") && !vk.toLowerCase().includes("vk.ru/")) {
+msg.className = "msg err";
+msg.textContent = "Укажите ссылку вида vk.ru/ваш_ник или vk.com";
+return;
+}
 addBtn.disabled = true;
 addBtn.textContent = "Проверяем подписку...";
 const numId = vkUserAuto ? Number(vkUserAuto.replace(/\D/g, "")) : 0;
@@ -501,7 +389,3 @@ addBtn.textContent = "Добавить фигурку на витрину";
 initVkBridge();
 drawTree([]);
 load();
-
-  </script>
-</body>
-</html>
